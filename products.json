@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "name": "Quantum NVMe M.2 SSD 2TB",
+    "category": "Storage",
+    "price": 149.99,
+    "stock": 3,
+    "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&auto=format&fit=crop&q=80",
+    "description": "Blazing fast PCIe Gen4 NVMe solid state drive with up to 7,000 MB/s read speeds."
+  },
+  {
+    "id": "2",
+    "name": "Apex RTX 4070 Ti Super OC",
+    "category": "Graphics Cards",
+    "price": 799.99,
+    "stock": 8,
+    "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&auto=format&fit=crop&q=80",
+    "description": "High-refresh-rate gaming and ray tracing performance with 16GB VRAM."
+  },
+  {
+    "id": "3",
+    "name": "Titanium 850W Fully Modular PSU",
+    "category": "Power Supplies",
+    "price": 139.99,
+    "stock": 15,
+    "image": "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=600&auto=format&fit=crop&q=80",
+    "description": "80+ Gold certified silent power supply with braided cables."
+  },
+  {
+    "id": "4",
+    "name": "Apex Z790 DDR5 Motherboard",
+    "category": "Motherboards",
+    "price": 289.99,
+    "stock": 12,
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80",
+    "description": "Robust power delivery, Wi-Fi 6E, PCIe 5.0 slot, and custom RGB heatsinks."
+  }
+]

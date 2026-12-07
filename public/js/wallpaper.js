@@ -1,0 +1,8 @@
+﻿const canvas = document.getElementById('live-wallpaper');
+const ctx = canvas.getContext('2d');
+let width, height, particles = [], animationId, paused = false;
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(90,Math.floor(width/15))},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.7+.4,a:Math.random()*.48+.15}));}
+function draw(){ctx.clearRect(0,0,width,height);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(67,228,210,${p.a})`;ctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<115){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(81,164,190,${(1-d/115)*.11})`;ctx.stroke();}}}if(!paused)animationId=requestAnimationFrame(draw);}
+window.addEventListener('resize',resize);resize();draw();
+document.getElementById('wallpaperToggleBtn')?.addEventListener('click',function(){paused=!paused;this.innerHTML=paused?'<i class="fa-solid fa-play"></i>':'<i class="fa-solid fa-pause"></i>';if(!paused)draw();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animationId)}else if(!paused)draw()});
